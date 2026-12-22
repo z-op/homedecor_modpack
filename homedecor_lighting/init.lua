@@ -1285,6 +1285,15 @@ minetest.register_lbm({
 		local name = node.name
 		local newname
 		local color
+		local level
+
+        -- Handle 3dforniture:table_lamp_* aliases
+        if string.find(name, "3dforniture:table_lamp") then
+            local suffix = string.match(name, "3dforniture:table_lamp_(.*)")
+            level = word_to_bright[suffix] or 14  -- Default to "max" brightness
+            minetest.set_node(pos, { name = "homedecor:table_lamp_"..level })
+            return
+        end
 
 		if string.find(name, "small_cube") then
 			newname = "homedecor:glowlight_small_cube"
@@ -1440,38 +1449,29 @@ minetest.register_alias("homedecor:desk_lamp",                 "homedecor:desk_l
 minetest.register_alias("homedecor:ceiling_lamp",              "homedecor:ceiling_lamp_14")
 minetest.register_alias("homedecor:table_lamp",                "homedecor:table_lamp_14")
 minetest.register_alias("homedecor:standing_lamp",             "homedecor:standing_lamp_14")
-minetest.register_alias("3dforniture:table_lamp",              "homedecor:table_lamp_14")
-
 minetest.register_alias("3dforniture:torch_wall",              "homedecor:torch_wall")
 minetest.register_alias("torch_wall",                          "homedecor:torch_wall")
-
 minetest.register_alias("homedecor:plasma_ball",               "homedecor:plasma_ball_on")
 minetest.register_alias("homedecor:wall_lamp",                 "homedecor:wall_lamp_on")
 
-minetest.register_alias("homedecor:rope_light_on_floor_0",     "homedecor:rope_light_on_floor_off")
-minetest.register_alias("homedecor:rope_light_on_floor_14",    "homedecor:rope_light_on_floor_on")
-
-minetest.register_alias("homedecor:rope_light_on_ceiling_0",   "homedecor:rope_light_on_ceiling_off")
-minetest.register_alias("homedecor:rope_light_on_ceiling_14",  "homedecor:rope_light_on_ceiling_on")
-
+-- Then register aliases for other brightness levels (skip "off" and "on")
 for name, level in pairs(word_to_bright) do
-	minetest.register_alias("homedecor:glowlight_half_"..name,        "homedecor:glowlight_half_"..level)
-	minetest.register_alias("homedecor:glowlight_quarter_"..name,     "homedecor:glowlight_quarter_"..level)
-	minetest.register_alias("homedecor:glowlight_small_cube_"..name,  "homedecor:glowlight_small_cube_"..level)
-	minetest.register_alias("homedecor:rope_light_on_floor_"..name,   "homedecor:rope_light_on_floor_"..level)
-	minetest.register_alias("homedecor:rope_light_on_ceiling_"..name, "homedecor:rope_light_on_ceiling_"..level)
-	minetest.register_alias("homedecor:plasma_lamp_"..name,           "homedecor:plasma_lamp_"..level)
-	minetest.register_alias("homedecor:plasma_ball_"..name,           "homedecor:plasma_ball_"..level)
-	minetest.register_alias("homedecor:ground_lantern_"..name,        "homedecor:ground_lantern_"..level)
-	minetest.register_alias("homedecor:hanging_lantern_"..name,       "homedecor:hanging_lantern_"..level)
-	minetest.register_alias("homedecor:ceiling_lantern_"..name,       "homedecor:ceiling_lantern_"..level)
-	minetest.register_alias("homedecor:lattice_lantern_large_"..name, "homedecor:lattice_lantern_large_"..level)
-	minetest.register_alias("homedecor:lattice_lantern_small_"..name, "homedecor:lattice_lantern_small_"..level)
-	minetest.register_alias("homedecor:desk_lamp_"..name,             "homedecor:desk_lamp_"..level)
-	minetest.register_alias("homedecor:ceiling_lamp_"..name,          "homedecor:ceiling_lamp_"..level)
-	minetest.register_alias("homedecor:table_lamp_"..name,            "homedecor:table_lamp_"..level)
-	minetest.register_alias("homedecor:standing_lamp_"..name,         "homedecor:standing_lamp_"..level)
-	minetest.register_alias("3dforniture:table_lamp_"..name,          "homedecor:table_lamp_"..level)
+    if name ~= "on" and name ~= "off" then
+        minetest.register_alias("3dforniture:table_lamp_"..name, "homedecor:table_lamp_"..level)
+        minetest.register_alias("homedecor:glowlight_half_"..name, "homedecor:glowlight_half_"..level)
+        minetest.register_alias("homedecor:glowlight_quarter_"..name, "homedecor:glowlight_quarter_"..level)
+        minetest.register_alias("homedecor:glowlight_small_cube_"..name, "homedecor:glowlight_small_cube_"..level)
+        minetest.register_alias("homedecor:plasma_lamp_"..name, "homedecor:plasma_lamp_"..level)
+        minetest.register_alias("homedecor:ground_lantern_"..name, "homedecor:ground_lantern_"..level)
+        minetest.register_alias("homedecor:hanging_lantern_"..name, "homedecor:hanging_lantern_"..level)
+        minetest.register_alias("homedecor:ceiling_lantern_"..name, "homedecor:ceiling_lantern_"..level)
+        minetest.register_alias("homedecor:lattice_lantern_large_"..name, "homedecor:lattice_lantern_large_"..level)
+        minetest.register_alias("homedecor:lattice_lantern_small_"..name, "homedecor:lattice_lantern_small_"..level)
+        minetest.register_alias("homedecor:desk_lamp_"..name, "homedecor:desk_lamp_"..level)
+        minetest.register_alias("homedecor:ceiling_lamp_"..name, "homedecor:ceiling_lamp_"..level)
+        minetest.register_alias("homedecor:table_lamp_"..name, "homedecor:table_lamp_"..level)
+        minetest.register_alias("homedecor:standing_lamp_"..name, "homedecor:standing_lamp_"..level)
+    end
 end
 
 if minetest.get_modpath("darkage") then
