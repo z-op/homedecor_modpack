@@ -12,6 +12,7 @@ if minetest.get_modpath("default") then
 	})
 end
 
+--[[
 if minetest.get_modpath("vessels") then
 	minetest.override_item("vessels:shelf", {
 		drawtype = "mesh",
@@ -60,6 +61,7 @@ if minetest.get_modpath("vessels") then
 		selection_box = sbox
 	})
 end
+--]]
 
 if minetest.get_modpath("moreblocks") then
 	minetest.override_item("moreblocks:empty_bookshelf", {
